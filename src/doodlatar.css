@@ -1,0 +1,49 @@
+/* Self-contained doodlatar chrome — no sketchbook tokens required */
+
+.doodlatar-body {
+  filter: url(#doodlatar-rough);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .doodlatar-boil .doodlatar-body {
+    animation: doodlatar-boil 520ms steps(1) infinite;
+  }
+}
+
+@keyframes doodlatar-boil {
+  0%,
+  100% {
+    filter: url(#doodlatar-rough);
+  }
+  33% {
+    filter: url(#doodlatar-rough-2);
+  }
+  66% {
+    filter: url(#doodlatar-rough-3);
+  }
+}
+
+.doodlatar-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  min-width: 1rem;
+  height: 1rem;
+  translate: 10% 10%;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px 2px 5px 2px;
+  padding-inline: 0.125rem;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  font-family: ui-rounded, system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodlatar-boil .doodlatar-body {
+    animation: none;
+  }
+}
